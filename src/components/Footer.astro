@@ -1,0 +1,85 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <span class="footer-logo">💧 <strong>Living Water</strong> International Ministry</span>
+      <p>A ministry of the Chinese Christian Church of Virginia, Springfield</p>
+    </div>
+    <div class="footer-links">
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="/about/">About Us</a>
+        <a href="/sermons/">Sermons</a>
+        <a href="/events/">Events</a>
+        <a href="/small-groups/">Small Groups</a>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <a href="/youth/">Youth &amp; Young Adults</a>
+        <a href="/contact/">Contact Us</a>
+        <a href="https://www.cccvasp.org" target="_blank" rel="noopener">CCCVA-SP Main Site</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">
+      <p>&copy; {year} Living Water International Ministry &mdash; CCCVA-SP. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--color-primary);
+    color: rgba(255,255,255,0.85);
+    padding-top: 3rem;
+  }
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+    padding-bottom: 2rem;
+  }
+  .footer-brand { max-width: 360px; }
+  .footer-logo {
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    color: var(--color-white);
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+  .footer-brand p { font-size: 0.9rem; color: rgba(255,255,255,0.6); }
+
+  .footer-links { display: flex; gap: 3rem; }
+  .footer-col { display: flex; flex-direction: column; gap: 0.4rem; }
+  .footer-col h4 {
+    color: var(--color-gold);
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 0.25rem;
+  }
+  .footer-col a {
+    color: rgba(255,255,255,0.75);
+    font-size: 0.9rem;
+  }
+  .footer-col a:hover { color: var(--color-white); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding: 1rem 0;
+    text-align: center;
+  }
+  .footer-bottom p { font-size: 0.8rem; color: rgba(255,255,255,0.45); margin: 0; }
+
+  @media (max-width: 600px) {
+    .footer-inner { flex-direction: column; }
+    .footer-links { flex-direction: column; gap: 1.5rem; }
+  }
+</style>

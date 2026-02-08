@@ -1,0 +1,133 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const allEvents = await getCollection('events');
+const upcomingEvents = allEvents
+  .filter(e => new Date(e.data.date) >= new Date())
+  .sort((a, b) => new Date(a.data.date).getTime() - new Date(b.data.date).getTime())
+  .slice(0, 3);
+
+const recentSermons = (await getCollection('sermons'))
+  .sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime())
+  .slice(0, 3);
+---
+
+<BaseLayout title="Home">
+  <!-- Info Bar -->
+  <div class="info-bar">
+    Sunday Worship Service &mdash; 11:00 AM &nbsp;|&nbsp; 6520 Franconia Rd, Springfield, VA 22150
+  </div>
+
+  <!-- Hero -->
+  <section class="hero">
+    <h1>Living Water International Ministry</h1>
+    <p>
+      A vibrant, welcoming community for Asian American teens, young adults,
+      and all English-speaking Christians seeking faith, fellowship, and growth.
+    </p>
+    <div style="display:flex; gap:0.75rem; justify-content:center; flex-wrap:wrap; position:relative;">
+      <a href="/about/" class="btn btn-primary">Learn More About Us</a>
+      <a href="/contact/" class="btn btn-outline" style="border-color:rgba(255,255,255,0.5); color:white;">Visit This Sunday</a>
+    </div>
+  </section>
+
+  <!-- Welcome -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Welcome</span>
+        <h2>Come As You Are</h2>
+        <p>
+          Whether you're exploring faith for the first time or looking for a church home,
+          Living Water is a place where you belong. We gather every Sunday to worship,
+          learn from God's Word, and build authentic community together.
+        </p>
+      </div>
+
+      <div class="card-grid">
+        <div class="card">
+          <span class="card-icon">🙏</span>
+          <h3>Sunday Worship</h3>
+          <p>Join us for uplifting worship, relevant teaching, and prayer every Sunday at 11:00 AM. All are welcome.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">📖</span>
+          <h3>Small Groups</h3>
+          <p>Go deeper in faith through weekly small groups — Bible studies, fellowship, and prayer groups for every season of life.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">🤝</span>
+          <h3>Community &amp; Service</h3>
+          <p>From fellowships and retreats to service projects and outreach, there are many ways to connect and make a difference.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Upcoming Events -->
+  {upcomingEvents.length > 0 && (
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">What's Happening</span>
+          <h2>Upcoming Events</h2>
+        </div>
+        <div class="card-grid">
+          {upcomingEvents.map(event => (
+            <div class="card">
+              <small style="color:var(--color-gold); font-weight:600; text-transform:uppercase; font-size:0.78rem;">
+                {new Date(event.data.date + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+              </small>
+              <h3 style="margin-top:0.3rem;">{event.data.title}</h3>
+              {event.data.time && <p style="margin-bottom:0.25rem; font-size:0.9rem;"><strong>Time:</strong> {event.data.time}</p>}
+              {event.data.location && <p style="font-size:0.9rem;"><strong>Location:</strong> {event.data.location}</p>}
+              {event.data.description && <p>{event.data.description}</p>}
+            </div>
+          ))}
+        </div>
+        <div style="text-align:center; margin-top:2rem;">
+          <a href="/events/" class="btn btn-outline">View All Events</a>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- Recent Sermons -->
+  {recentSermons.length > 0 && (
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">From the Pulpit</span>
+          <h2>Recent Sermons</h2>
+        </div>
+        <div class="card-grid">
+          {recentSermons.map(sermon => (
+            <div class="card">
+              <small style="color:var(--color-text-light); font-size:0.82rem;">
+                {new Date(sermon.data.date + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+                {sermon.data.series && <span> &bull; {sermon.data.series}</span>}
+              </small>
+              <h3 style="margin-top:0.3rem;">{sermon.data.title}</h3>
+              <p style="font-size:0.9rem;"><em>Speaker: {sermon.data.speaker}</em></p>
+              {sermon.data.scripture && <p style="font-size:0.9rem;">Scripture: {sermon.data.scripture}</p>}
+            </div>
+          ))}
+        </div>
+        <div style="text-align:center; margin-top:2rem;">
+          <a href="/sermons/" class="btn btn-outline">All Sermons</a>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- Scripture CTA -->
+  <section class="section" style="background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%); color:white; text-align:center;">
+    <div class="container">
+      <p style="font-family:var(--font-heading); font-size:1.35rem; font-style:italic; max-width:640px; margin:0 auto 0.5rem; color:rgba(255,255,255,0.95);">
+        "Whoever believes in me, as Scripture has said, rivers of living water will flow from within them."
+      </p>
+      <p style="color:rgba(255,255,255,0.6); font-size:0.95rem;">&mdash; John 7:38 (NIV)</p>
+    </div>
+  </section>
+</BaseLayout>

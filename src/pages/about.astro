@@ -1,0 +1,134 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="About Us" description="Learn about Living Water International Ministry — our story, mission, and pastoral team.">
+  <section class="page-hero">
+    <h1>About Us</h1>
+    <p>Our story, mission, and the people who make this community special.</p>
+  </section>
+
+  <!-- Our Story -->
+  <section class="section">
+    <div class="container content-narrow">
+      <span class="section-label">Our Story</span>
+      <h2>How We Began</h2>
+      <p>
+        Living Water International Ministry was established as a new English worship service
+        within the Chinese Christian Church of Virginia, Springfield (CCCVA-SP). Recognizing the
+        growing number of Asian American teens, young adults, and English-speaking Christians in
+        our community, church leadership launched this ministry to create a worship experience
+        that feels like home for the next generation.
+      </p>
+      <p>
+        While rooted in the rich heritage and faith of CCCVA-SP, Living Water embraces a
+        contemporary worship style and relevant, Bible-centered teaching that speaks to the
+        unique experiences of growing up between cultures. We are committed to building a
+        community where everyone can encounter God's love and grow in their faith journey.
+      </p>
+    </div>
+  </section>
+
+  <!-- Mission & Vision -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Why We Exist</span>
+        <h2>Mission &amp; Vision</h2>
+      </div>
+      <div class="card-grid" style="max-width:800px; margin:0 auto;">
+        <div class="card" style="border-left: 4px solid var(--color-gold);">
+          <h3>Our Mission</h3>
+          <p>To glorify God by welcoming English-speaking Christians — especially Asian American
+          teens and young adults — into a faith community where they can worship, grow, serve,
+          and share the Gospel with their generation.</p>
+        </div>
+        <div class="card" style="border-left: 4px solid var(--color-accent);">
+          <h3>Our Vision</h3>
+          <p>To be a vibrant, multigenerational ministry where young people are equipped to live
+          out their faith authentically, lead courageously, and bridge cultures through the love
+          of Christ.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Values -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">What Guides Us</span>
+        <h2>Core Values</h2>
+      </div>
+      <div class="card-grid">
+        <div class="card">
+          <span class="card-icon">✝️</span>
+          <h3>Biblical Foundation</h3>
+          <p>We hold Scripture as our ultimate authority and center all teaching and ministry on God's Word.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">🌊</span>
+          <h3>Authentic Community</h3>
+          <p>We create a safe space where people can be real, ask hard questions, and support each other in love.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">🌏</span>
+          <h3>Cultural Bridge</h3>
+          <p>We honor our Asian heritage while embracing the diversity of our English-speaking community.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">🌱</span>
+          <h3>Next-Gen Leadership</h3>
+          <p>We empower teens and young adults to discover and use their gifts for God's kingdom.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pastoral Team -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Leadership</span>
+        <h2>Pastoral Team</h2>
+        <p>Our pastors and leaders are dedicated to walking alongside you in your faith journey.</p>
+      </div>
+      <div class="card-grid" style="max-width:700px; margin:0 auto;">
+        <div class="card" style="text-align:center;">
+          <div style="width:80px; height:80px; border-radius:50%; background:var(--color-accent-light); margin:0 auto 1rem; display:flex; align-items:center; justify-content:center; font-size:2rem;">👤</div>
+          <h3>Pastor Name</h3>
+          <p style="color:var(--color-accent); font-size:0.9rem; margin-bottom:0.5rem;">Lead Pastor</p>
+          <p>Brief bio about the pastor's background, heart for ministry, and vision for Living Water.</p>
+        </div>
+        <div class="card" style="text-align:center;">
+          <div style="width:80px; height:80px; border-radius:50%; background:var(--color-accent-light); margin:0 auto 1rem; display:flex; align-items:center; justify-content:center; font-size:2rem;">👤</div>
+          <h3>Leader Name</h3>
+          <p style="color:var(--color-accent); font-size:0.9rem; margin-bottom:0.5rem;">Worship Leader / Youth Director</p>
+          <p>Brief bio about this leader's role and passion for serving the community.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Connection to CCCVA-SP -->
+  <section class="section">
+    <div class="container content-narrow" style="text-align:center;">
+      <span class="section-label">Our Church Home</span>
+      <h2>Part of CCCVA-SP</h2>
+      <p>
+        Living Water International Ministry is a ministry of the Chinese Christian Church of Virginia,
+        Springfield. We share the same church home, pastoral oversight, and core beliefs with the
+        Chinese-language congregation. Together, we are one church family worshiping in two languages.
+      </p>
+      <div style="margin-top:1.5rem;">
+        <a href="https://www.cccvasp.org" target="_blank" rel="noopener" class="btn btn-outline">
+          Visit CCCVA-SP Main Site
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .content-narrow { max-width: 720px; margin: 0 auto; }
+</style>
