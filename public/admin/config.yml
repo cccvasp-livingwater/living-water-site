@@ -9,7 +9,7 @@
 
 backend:
   name: github
-  repo: your-github-org/living-water-site   # <-- REPLACE with your GitHub repo
+  repo: cccvasp-livingwater/living-water-site   # <-- REPLACE with your GitHub repo
   branch: main
   base_url: https://livingwater.cccvasp.org  # Update if using a different OAuth provider
 
